@@ -102,7 +102,7 @@ class Test02_a {
     }
 }
 ```
-This file has been compiled with the use of the plugin, two .class files have been generated - Test02.class and Test02_a.class . Then those .class files have been decompiled and here the restore sources are: 
+This file has been compiled with the use of the plugin, two `.class` files have been generated - `Test02.class` and `Test02_a.class`. Then those `.class` files have been decompiled and here the restore sources are: 
 * `Test02`:
 ```java
 package test.test.subpkg.yp;
