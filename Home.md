@@ -11,11 +11,11 @@ import java.util.logging.Logger;
 
 public class MyTraceableClass {
 
-    private static final Logger logger = Logger.getLogger(some.pkgs.MyTraceableClass());
+    private static final Logger logger = Logger.getLogger("some.pkgs.MyTraceableClass");
     
     private Object instVar = null;
     
-    public Blah(Object param) {
+    public MyTraceableClass(Object param) {
         logger.entering("some.pkgs.MyTraceableClass", " <init>");
         instVar = param;
         logger.exiting("some.pkgs.MyTraceableClass", "");
