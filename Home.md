@@ -159,5 +159,6 @@ The use is very simple.
 1. Build the plugin project
 2. Make sure that the plugin's jar is in the javac's classpath
 3. Add one more oprion to javac command line: -Xplugin:AutoTracerPlugin
+4. Compile your `.java`-s. The produced `.class`-s will have tracing code added as shown above
 
 That's it. 
