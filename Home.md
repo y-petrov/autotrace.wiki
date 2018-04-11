@@ -4,25 +4,25 @@ Needless to say that logging is quite powerful technics/approach/practice/whatev
 ## How? - Do right things from scratch
 If your project (a) has established coding standards that cover the logging and (b) those standards are forced to obey then you don't need to worry. Your code (in respect to logging) very likely looks like this one:
 ```java
-package blah.blah;
+package some.pkgs;
 
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-public class Blah {
+public class MyTraceableClass {
 
-    private static final Logger logger = Logger.getLogger(Blah.class.getName());
+    private static final Logger logger = Logger.getLogger(some.pkgs.MyTraceableClass());
     
     private Object instVar = null;
     
     public Blah(Object param) {
-        logger.entering("blah.blah.Blah", " <init>");
+        logger.entering("some.pkgs.MyTraceableClass", " <init>");
         instVar = param;
-        logger.exiting("blah.blah.Blah", "");
+        logger.exiting("some.pkgs.MyTraceableClass", "");
     }
     
     public void someMethod(String arg0) {
-        logger.entering("blah.blah.Blah", "someMethod");
+        logger.entering("some.pkgs.MyTraceableClass", "someMethod");
     
         logger.log(Level.FINE, "arg0=[{0}]", arg0);
     
@@ -30,16 +30,16 @@ public class Blah {
     
         logger.log(Level.FINE, "iVar=[{0}]", iVar);
     
-        logger.exiting("blah.blah.Blah", "someMethod");
+        logger.exiting("some.pkgs.MyTraceableClass", "someMethod");
     }
     
     public static void main(String[] args) {
-        logger.entering("blah.blah.Blah", "main");
+        logger.entering("some.pkgs.MyTraceableClass", "main");
     
-        Blah theBlah = new Blah(args);
-        theBlah.someMethod("abracadabra");
+        MyTraceableClass theTraceableObj = new MyTraceableClass(args);
+        theTraceableObj.someMethod("abracadabra");
     
-        logger.exiting("blah.blah.Blah", "main");
+        logger.exiting("some.pkgs.MyTraceableClass", "main");
     }
 }
 ```
