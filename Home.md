@@ -1,8 +1,7 @@
 # Autotrace: javac plugin
 ## Why?
 Needless to say that logging is quite powerful technics/approach/practice/whatever in s/w development. It's used in troubleshooting, more precisely - in problem localizing. Sometimes when you see that the expected behavior is different from the actual, you can point to troublemaker line[-s] of code immediately. More often it's not the case. It's good if the problem is reproducible and you have full access to the run-time including the ability to use debugger. What if not? In my practice the best I could do in such cases was to stare at logs. I spent over 16 years doing Java for IBM WebSphere and app.server's log files very often were the major source and starting point for localizing the issues. Especially if run-time is not your personal dev app server but some QA or sometimes even prod environment. And the more information can you harvest from the log file, the luckier you are.
-## How?
-### Do right things from scratch
+## How? - Do right things from scratch
 If your project (a) has established coding standards that cover the logging and (b) those standards are forced to obey then you don't need to worry. Your code (in respect to logging) very likely looks like this one:
 ```java
 package blah.blah;
@@ -57,7 +56,7 @@ Then if you need more info on the code execution you change logging level and go
 4/10/18 1:55:55 PM MDT 1 FINER main RETURN
 ...
 ```
-### From scratch? Hmm... It's a little bit late now, isn't it? - No.
+## From scratch? Hmm... It's a little bit late now, isn't it? - No.
 
 This toy project is the attempt to help with the existing source code base where the logging was not used properly. The project allows at the build time (when sources are compiled) to add entering and exiting logging statement on entry and exit points in methods and init blocks of not inner classes automatically.
 
@@ -70,9 +69,9 @@ The project is the plugin for Java 8 compiler. It's triggered after parsing phas
   - for the init blocks and void methods without explicit return at the end, the `...exiting...` is inserted as very last statement node
 
 After AST is modified by the plugin, the compiler continues the processing of the compilation unit (source file).
-#### Example
+### Illustration
 
-Here is the example. Below is the Java source code file `test/test/subpkg/yp/Test02.java` : 
+Here is the example of what's done with your code by the plugin. Below is the Java source code file `test/test/subpkg/yp/Test02.java` : 
 ```java
 package test.test.subpkg.yp;
 
